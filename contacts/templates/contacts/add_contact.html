@@ -1,0 +1,14 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head><title>Добавить контакт</title></head>
+<body>
+    <h1>Добавить контакт</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+    <a href="{% url 'contact_list' %}">← Назад</a>
+</body>
+</html>

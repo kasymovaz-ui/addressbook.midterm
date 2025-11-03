@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Адресная книга</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Контакты</h1>
+    <a href="{% url 'add_contact' %}">+ Добавить контакт</a>
+    <ul>
+    {% for contact in contacts %}
+        <li>
+            <a href="{% url 'contact_detail' contact.pk %}">
+                {{ contact.last_name }} {{ contact.first_name }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Нет контактов</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

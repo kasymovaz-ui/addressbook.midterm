@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+<head><title>{{ contact.get_full_name }}</title></head>
+<body>
+    <h1>{{ contact.last_name }} {{ contact.first_name }} {{ contact.middle_name }}</h1>
+    {% if contact.photo %}
+        <img src="{{ contact.photo.url }}" width="150">
+    {% endif %}
+    <p>Телефон: {{ contact.phone }}</p>
+    <p>E-mail: {{ contact.email }}</p>
+    <p>Дата рождения: {{ contact.birth_date }}</p>
+    <a href="{% url 'contact_list' %}">← Назад</a>
+</body>
+</html>
